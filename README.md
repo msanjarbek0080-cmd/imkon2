@@ -38,3 +38,4 @@ Price per lesson = price / total_lessons (default 13). Debt = per_lesson * (tota
 - JWT stored in localStorage (demo). Protect in production.
 - CORS is open for local testing.
 # Imkon-education
+# Imkon-education
