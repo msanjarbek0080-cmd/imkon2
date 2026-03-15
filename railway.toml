@@ -1,0 +1,47 @@
+# Imkon Education - Railway Deploy Configuration
+# 
+# Deploy qilish uchun:
+# 1. Railway CLI o'rnatilgan bo'lishi kerak: npm install -g @railway/cli
+# 2. railway login
+# 3. railway init
+# 4. railway add --database postgres
+# 5. railway up
+#
+# Yoki Railway dashboard orqali:
+# 1. https://railway.app ga kiring
+# 2. New Project -> Deploy from GitHub
+# 3. Repository tanlang
+# 4. Environment variables qo'shing
+# 5. Deploy
+
+[project]
+name = "imkon-education"
+
+# Backend service
+[[services]]
+name = "backend"
+source = "backend"
+
+[services.deploy]
+startCommand = "uvicorn app.main:app --host 0.0.0.0 --port 8000"
+healthcheckPath = "/health"
+healthcheckPort = 8000
+
+[services.deploy.env]
+DATABASE_URL = "${{Postgres.DATABASE_URL}}"
+JWT_SECRET = "${{secret.JWT_SECRET}}"
+ADMIN_EMAIL = "admin@imkon.education"
+ADMIN_PASSWORD = "${{secret.ADMIN_PASSWORD}}"
+
+# Frontend service
+[[services]]
+name = "frontend"
+source = "frontend"
+
+[services.deploy]
+startCommand = "nginx -g 'daemon off;'"
+healthcheckPath = "/"
+healthcheckPort = 80
+
+[services.deploy.env]
+VITE_API_URL = "${{backend.RAILWAY_PUBLIC_DOMAIN}}/api"
