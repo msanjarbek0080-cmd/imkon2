@@ -7,3 +7,10 @@ node_modules/
 dist/
 frontend/node_modules/
 backend/.venv/
+.DS_Store
+*.db
+*.backup.*.db
+*.sql
+railway.toml
+nginx.conf
+Dockerfile
