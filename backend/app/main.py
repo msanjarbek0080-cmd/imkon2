@@ -24,7 +24,14 @@ scheduler = BackgroundScheduler()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://www.imkon-education.uz",
+        "https://imkon-education.uz",
+        "https://imkon-education-production.up.railway.app",  # Railway frontend URL
+        "https://backend-production.up.railway.app",  # Railway backend URL
+        "http://localhost:5173",  # Local development
+        "http://localhost:3000",  # Alternative local port
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
