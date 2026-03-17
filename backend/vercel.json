@@ -1,14 +1,19 @@
 {
   "version": 2,
+  "name": "imkon-education-backend",
   "builds": [
     {
-      "src": "requirements.txt",
+      "src": "api/requirements.txt",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
       "src": "/api/(.*)",
+      "dest": "/api/index.py"
+    },
+    {
+      "src": "/health",
       "dest": "/api/index.py"
     }
   ],

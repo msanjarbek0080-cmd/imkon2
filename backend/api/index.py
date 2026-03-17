@@ -36,6 +36,7 @@ app.add_middleware(
         "http://localhost:5173",
         "http://localhost:3000",
         "https://*.vercel.app",  # Vercel domains
+        "https://your-frontend-url.vercel.app",  # Specific frontend URL
     ],
     allow_credentials=True,
     allow_methods=["*"],

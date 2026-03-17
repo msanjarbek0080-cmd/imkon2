@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "name": "imkon-education-frontend",
   "builds": [
     {
       "src": "package.json",
