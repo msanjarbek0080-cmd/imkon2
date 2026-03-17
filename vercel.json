@@ -9,7 +9,7 @@
       }
     },
     {
-      "src": "backend/requirements.txt",
+      "src": "backend/api/requirements.txt",
       "use": "@vercel/python"
     }
   ],
