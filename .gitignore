@@ -14,3 +14,5 @@ backend/.venv/
 railway.toml
 nginx.conf
 Dockerfile
+frontend/.env
+frontend/.env.local
