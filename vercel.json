@@ -1,0 +1,44 @@
+{
+    "version": 2,
+    "buildCommand": "npm run build",
+    "outputDirectory": "frontend/dist",
+    "env": {
+        "DATABASE_URL": "@database_url",
+        "JWT_SECRET": "@jwt_secret",
+        "JWT_ALGORITHM": "HS256",
+        "ACCESS_TOKEN_EXPIRE_MINUTES": "1440",
+        "ADMIN_EMAIL": "@admin_email",
+        "ADMIN_PASSWORD": "@admin_password"
+    },
+    "functions": {
+        "backend/api/index.py": {
+            "runtime": "python3.11",
+            "memory": 3008,
+            "maxDuration": 30
+        }
+    },
+    "rewrites": [{
+            "source": "/api/(.*)",
+            "destination": "/backend/api/index.py"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/frontend/index.html"
+        }
+    ],
+    "headers": [{
+            "source": "/(.*)",
+            "headers": [{
+                "key": "Cache-Control",
+                "value": "public, max-age=3600, s-maxage=3600"
+            }]
+        },
+        {
+            "source": "/api/(.*)",
+            "headers": [{
+                "key": "Cache-Control",
+                "value": "no-cache, no-store, must-revalidate"
+            }]
+        }
+    ]
+}

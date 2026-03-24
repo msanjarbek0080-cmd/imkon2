@@ -1,34 +1,11 @@
 {
   "version": 2,
-  "name": "imkon-education",
-  "builds": [
-    {
-      "src": "frontend/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "dist"
-      }
-    },
-    {
-      "src": "backend/api/requirements.txt",
-      "use": "@vercel/python"
-    }
-  ],
+  "name": "imkon-education-frontend",
+  
   "routes": [
     {
-      "src": "/api/(.*)",
-      "dest": "/backend/api/index.py"
-    },
-    {
-      "src": "/health",
-      "dest": "/backend/api/index.py"
-    },
-    {
       "src": "/(.*)",
-      "dest": "/frontend/$1"
+      "dest": "/index.html"
     }
-  ],
-  "env": {
-    "PYTHON_VERSION": "3.11"
-  }
+  ]
 }
